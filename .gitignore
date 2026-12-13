@@ -1,5 +1,7 @@
 __pycache__/
 *.py[cod]
-data/nimbus.sqlite3
+data/nimbus.sqlite3*
 data/runtime/
 reports/results/
+!reports/results/
+!reports/results/*.json

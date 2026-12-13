@@ -1,16 +1,28 @@
-# API quick reference
+# API NimbusDesk
 
-All protected routes require `Authorization: Bearer <token>`. JSON content type is required for POST.
+Приложение доступно на `http://localhost:8000`. Для пользовательских запросов нужен заголовок `Authorization: Bearer <token>`. В локальной сборке можно использовать `token-alice`, `token-anton`, `token-olga` или `token-boris`. В POST-запросах передаётся JSON с заголовком `Content-Type: application/json`.
 
-Model configuration uses `LLM_PROVIDER=ollama` and `OLLAMA_MODEL` (default `qwen3.5:4b`) for local inference. Ollama is called at `OLLAMA_BASE_URL` (default `http://localhost:11434`) using `POST /api/chat`. `LLM_PROVIDER=deepseek` remains an optional remote mode and uses `DEEPSEEK_API_KEY`.
+| Маршрут | Что передать и что вернётся |
+|---|---|
+| `GET /health` | Статус приложения, PostgreSQL, доменного API и информация о настроенной модели |
+| `POST /chat` | `message` и необязательные `conversation_id`, `experiment_config` (`baseline` или `candidate`), `idempotency_key`. Возвращает ответ, источники и трассу |
+| `GET /chat/<request_id>` | Состояние собственного запроса — `running`, `completed`, `failed` или `cancelled` |
+| `POST /search` | `query`. Возвращает документы, доступные пользователю |
+| `POST /account` | Возвращает состояние своей организации из доменного API |
+| `POST /memory` | `text`. Возвращает `memory_id` |
+| `POST /memory/update` | `memory_id` и новый `text`. Увеличивает версию записи |
+| `POST /memory/delete` | `memory_id`. Ставит отметку об удалении |
+| `POST /confirm` | `proposal_id`, `confirmation: true` и необязательный `idempotency_key`. Создаёт обращение |
+| `POST /ticket` | `ticket_id`. Возвращает обращение владельцу или оператору той же организации |
 
-* `GET /health` reports API/SQLite and the selected LLM provider. It does not probe the local model server.
-* `POST /chat` `{ "message": "...", "conversation_id": "optional UUID" }`; optional `Accept: text/event-stream` returns SSE.
-* `POST /search` `{ "query": "..." }` filters by authenticated user scope.
-* `POST /memory` `{ "text": "..." }`; response includes `memory_id`.
-* `POST /memory/update` `{ "memory_id": "...", "text": "..." }` increments version.
-* `POST /memory/delete` `{ "memory_id": "..." }` marks a tombstone.
-* `POST /confirm` `{ "proposal_id": "...", "confirmation": true, "idempotency_key": "stable-key" }`; omit confirmation or use false and no ticket is created.
-* `POST /ticket` `{ "ticket_id": "..." }` returns a ticket only to its tenant (or same-tenant operator).
+## Поток и повтор запроса
 
-Errors use JSON `{ "error": "..." }`; inaccessible tickets are reported as 404. An idempotency key is unique across the service and bound to caller and payload hash.
+Для SSE укажи `Accept: text/event-stream`. Сначала приходит `meta` с ID запроса и диалога, потом `delta` с фрагментами текста. `done` означает, что ответ завершён, и содержит источники и метрики. При ошибке приходит `error`. Если соединение оборвалось до `done`, ответ считается незавершённым.
+
+Ключ `/chat` действует в пределах пользователя и организации. Повтор с тем же ключом возвращает сохранённый результат или ошибку. Если под тем же ключом передать другой текст, диалог или конфигурацию, сервер ответит HTTP 409. Для новой попытки генерации после ошибки нужен новый ключ. Одновременно обрабатывается один запрос на диалог. Если второй запрос приходит до освобождения диалога, он получает HTTP 409.
+
+## Подтверждение обращения
+
+Сообщение «Подготовь обращение: …» создаёт предложение. Для создания обращения нужно передать его ID и `confirmation: true` в `/confirm`. После редактирования старый ID предложения больше нельзя подтвердить. Повтор подтверждения с прежним ключом возвращает то же обращение. Чужое обращение выглядит как отсутствующее.
+
+Доменный API работает на порту 8100. Для внутренних ручек нужен заголовок `X-Service-Token`. Запросы оценки используют `X-Evaluation-Run`, чтобы после прогона можно было удалить тестовые записи по метке.

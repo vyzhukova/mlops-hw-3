@@ -1,0 +1,373 @@
+{
+  "run_id": "20261213T134226Z_584c23e2",
+  "created_at_utc": "2026-12-13T13:42:26.460448+00:00",
+  "config": "baseline",
+  "concurrency": 8,
+  "request_count": 30,
+  "warmup_count": 2,
+  "warmup_results": [
+    {
+      "index": 0,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 11.91018852799607,
+      "request_id": "04352cc0-96ef-445d-a71b-bd61d9c2bde7",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 1,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 4.806829631008441,
+      "request_id": "ba82f917-1069-42e4-9711-b632250fc168",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    }
+  ],
+  "query_mix": [
+    "Какой максимальный размер файла на Team?",
+    "Сколько версий файла хранит Business?",
+    "На какой срок удалённые файлы доступны в корзине?",
+    "Что означает ответ 429 и Retry-After: 12 для Business?"
+  ],
+  "wall_seconds": 432.8945097980031,
+  "successes": 20,
+  "errors": 10,
+  "success_rate": 0.6666666666666666,
+  "request_duration_seconds": {
+    "p50": 110.72031763500127,
+    "p95": 123.09780956699979,
+    "count": 30,
+    "method": "nearest-rank; n=30 so p95 has high sampling uncertainty"
+  },
+  "throughput_rps": 0.0462006321339866,
+  "raw_requests": [
+    {
+      "index": 2,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 500,
+      "success": false,
+      "elapsed_seconds": 121.84220836499298,
+      "error": "{\"error\": \"internal_error\", \"detail\": \"ollama connection failed: timed out\"}"
+    },
+    {
+      "index": 3,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 47.602219320993754,
+      "request_id": "cc3440c9-3a5b-4bd9-9d3b-4fe9572c5de3",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 4,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 30.49733124001068,
+      "request_id": "e3f8791e-5a84-4cda-88f6-35cae3c154d6",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 5,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 13.00794284499716,
+      "request_id": "66863244-a19d-4872-a712-c4b7b7f468f3",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 6,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 108.04986594500951,
+      "request_id": "329ac44b-234e-4061-96f7-57ad8127b742",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 7,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 500,
+      "success": false,
+      "elapsed_seconds": 73.86599331899197,
+      "error": "{\"error\": \"internal_error\", \"detail\": \"[Errno -3] Temporary failure in name resolution\"}"
+    },
+    {
+      "index": 8,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 92.42731013300363,
+      "request_id": "0b95e08c-80b2-41f7-8ca8-673980b9b1bb",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 9,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 500,
+      "success": false,
+      "elapsed_seconds": 121.84008272200299,
+      "error": "{\"error\": \"internal_error\", \"detail\": \"ollama connection failed: timed out\"}"
+    },
+    {
+      "index": 10,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 500,
+      "success": false,
+      "elapsed_seconds": 120.83637225799612,
+      "error": "{\"error\": \"internal_error\", \"detail\": \"ollama connection failed: timed out\"}"
+    },
+    {
+      "index": 11,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 122.36953119598911,
+      "request_id": "739bbdec-84d1-46cc-87d7-755f3645ba60",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 12,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 112.03493508500105,
+      "request_id": "3934a41e-81be-4323-9cba-518cbcbe6723",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 13,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 503,
+      "success": false,
+      "elapsed_seconds": 10.211570651998045,
+      "error": "{\"error\": \"domain_service_unavailable\"}"
+    },
+    {
+      "index": 14,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 100.74254233199463,
+      "request_id": "19b40f6d-844a-4cd1-a77e-205b721f5920",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 15,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 107.85454687800666,
+      "request_id": "bbb151c0-98fb-472a-91b0-c464f4797976",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 16,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 98.20022025199432,
+      "request_id": "0d237510-b65d-454b-bf9b-1cea9262bb73",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 17,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 119.5100856939971,
+      "request_id": "76f667d3-bccd-485d-a86a-990c05efcd49",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 18,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 112.87675307400059,
+      "request_id": "a0e388ef-86d6-4436-8d28-47aeeccee4ae",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 19,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 118.53649722599948,
+      "request_id": "e575a3a5-f82a-4a90-af59-ff915c606cec",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 20,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 108.36672884700238,
+      "request_id": "6c8726ad-18a3-4791-b330-dd3be4e66d99",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 21,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 108.42674906400498,
+      "request_id": "2bf9b65b-e0d9-48b9-b371-81bc5182911c",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 22,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 113.22834683899418,
+      "request_id": "af6c5677-1869-49ae-ab23-eca29b275511",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 23,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 110.72031763500127,
+      "request_id": "54e40c41-ce2f-475a-ba63-2c0965a890be",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 24,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 114.77708719699876,
+      "request_id": "4ca6585f-d2fb-49cf-a163-1687559526fc",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 25,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 92.84441438199428,
+      "request_id": "832f2217-e1f6-4a06-9377-164e4860fe90",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 26,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 105.81175123101275,
+      "request_id": "b0431ffc-c023-4fdc-a6e7-4a81fa87e22b",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 27,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 500,
+      "success": false,
+      "elapsed_seconds": 120.92314925199025,
+      "error": "{\"error\": \"internal_error\", \"detail\": \"ollama connection failed: timed out\"}"
+    },
+    {
+      "index": 28,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 500,
+      "success": false,
+      "elapsed_seconds": 120.80404356999497,
+      "error": "{\"error\": \"internal_error\", \"detail\": \"ollama connection failed: timed out\"}"
+    },
+    {
+      "index": 29,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 500,
+      "success": false,
+      "elapsed_seconds": 135.98836349800695,
+      "error": "{\"error\": \"internal_error\", \"detail\": \"ollama connection failed: timed out\"}"
+    },
+    {
+      "index": 30,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 500,
+      "success": false,
+      "elapsed_seconds": 123.09780956699979,
+      "error": "{\"error\": \"internal_error\", \"detail\": \"ollama connection failed: timed out\"}"
+    },
+    {
+      "index": 31,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 500,
+      "success": false,
+      "elapsed_seconds": 121.85855123400688,
+      "error": "{\"error\": \"internal_error\", \"detail\": \"ollama connection failed: timed out\"}"
+    }
+  ]
+}

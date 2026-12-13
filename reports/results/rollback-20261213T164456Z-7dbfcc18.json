@@ -1,0 +1,47 @@
+{
+  "conversation_id": "df6932eeb1994da495ab390d589f4809",
+  "steps": [
+    {
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "request_id": "c67f3c71-aea8-43b1-935b-a2e2008ea074",
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f"
+      },
+      "history_message_count": 2
+    },
+    {
+      "config": {
+        "name": "candidate",
+        "version": "candidate-1"
+      },
+      "request_id": "ca965c58-f031-4cde-a6fe-c2def2200f1e",
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f"
+      },
+      "history_message_count": 4
+    },
+    {
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "request_id": "819826ee-a251-4e42-b97b-20de228904f6",
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f"
+      },
+      "history_message_count": 6
+    }
+  ]
+}

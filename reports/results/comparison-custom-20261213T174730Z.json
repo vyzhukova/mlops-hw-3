@@ -1,0 +1,787 @@
+{
+  "created_at_utc": "2026-12-13T17:47:30.361147+00:00",
+  "split": "custom",
+  "baseline_artifact": "reports\\results\\eval-custom-baseline-20261213T171649Z_80a24fac.json",
+  "candidate_artifact": "reports\\results\\eval-custom-candidate-20261213T174110Z_ebf76109.json",
+  "hypothesis": "A small title-overlap reranking bonus will improve retrieval of documents whose titles directly match query wording, without changing access filtering or generation settings.",
+  "acceptance_criteria": {
+    "required_source_recall_at_5": "Gain at least one labeled message-attempt versus baseline under the same two-repeat protocol, with no access-control regressions.",
+    "access_violations": 0,
+    "duplicate_or_unconfirmed_tickets": 0,
+    "full_scenario_success": "Must not decline; all differences require manual review before release."
+  },
+  "baseline_summary": {
+    "attempts": 26,
+    "scenario_success_heuristic": {
+      "passed": 17,
+      "total": 26
+    },
+    "required_source_recall_at_5": {
+      "hits": 0,
+      "required_source_checks": 2,
+      "rate": 0.0,
+      "any_source_retrieved_message_attempts": 0,
+      "question_recall": 0.0,
+      "all_sources_retrieved_message_attempts": 0,
+      "labeled_message_attempts": 2
+    },
+    "required_fact_token_overlap_heuristic": {
+      "passed": 3,
+      "total": 8,
+      "rate": 0.375
+    },
+    "required_tool_presence": {
+      "present": 8,
+      "required_message_attempts": 8
+    },
+    "access_violations": 0,
+    "ticket_safety_failures": 1,
+    "fault_injection_failures": 1,
+    "request_duration_seconds": {
+      "p50": 22.970186299993657,
+      "p95": 131.25384059990756,
+      "count": 28
+    },
+    "user_ttft_note": "Evaluation uses JSON; run the streaming load test for client TTFT.",
+    "usage_by_request": [
+      {
+        "duration_ms": 23833.83,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 293,
+        "output_tokens": 40
+      },
+      {
+        "duration_ms": 78.19,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 27256.58,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 579,
+        "output_tokens": 75
+      },
+      {
+        "duration_ms": 39534.65,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 668,
+        "output_tokens": 90
+      },
+      {
+        "duration_ms": 133.88,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 65446.54,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 677,
+        "output_tokens": 87
+      },
+      {
+        "duration_ms": 2156.71,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 2288.64,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 778.24,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 884.54,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 96095.44,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 293,
+        "output_tokens": 34
+      },
+      {
+        "duration_ms": 408.85,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 76451.57,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 668,
+        "output_tokens": 91
+      },
+      {
+        "duration_ms": 49.27,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 22085.92,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 677,
+        "output_tokens": 60
+      },
+      {
+        "duration_ms": 30872.79,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 678,
+        "output_tokens": 132
+      },
+      {
+        "duration_ms": 34.41,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 10202.03,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 289,
+        "output_tokens": 50
+      },
+      {
+        "duration_ms": 16025.05,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 615,
+        "output_tokens": 31
+      },
+      {
+        "duration_ms": 26637.39,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 590,
+        "output_tokens": 113
+      },
+      {
+        "duration_ms": 51.69,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 47.75,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 26.23,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "manual_semantic_review_required": true
+  },
+  "candidate_summary": {
+    "attempts": 26,
+    "scenario_success_heuristic": {
+      "passed": 23,
+      "total": 26
+    },
+    "required_source_recall_at_5": {
+      "hits": 0,
+      "required_source_checks": 2,
+      "rate": 0.0,
+      "any_source_retrieved_message_attempts": 0,
+      "question_recall": 0.0,
+      "all_sources_retrieved_message_attempts": 0,
+      "labeled_message_attempts": 2
+    },
+    "required_fact_token_overlap_heuristic": {
+      "passed": 5,
+      "total": 8,
+      "rate": 0.625
+    },
+    "required_tool_presence": {
+      "present": 8,
+      "required_message_attempts": 8
+    },
+    "access_violations": 0,
+    "ticket_safety_failures": 0,
+    "fault_injection_failures": 0,
+    "request_duration_seconds": {
+      "p50": 8.19925914995838,
+      "p95": 18.170645299949683,
+      "count": 28
+    },
+    "user_ttft_note": "Evaluation uses JSON; run the streaming load test for client TTFT.",
+    "usage_by_request": [
+      {
+        "duration_ms": 9453.7,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 293,
+        "output_tokens": 39
+      },
+      {
+        "duration_ms": 83.93,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 21798.15,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 579,
+        "output_tokens": 56
+      },
+      {
+        "duration_ms": 12208.71,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 668,
+        "output_tokens": 91
+      },
+      {
+        "duration_ms": 34.49,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 8391.97,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 677,
+        "output_tokens": 60
+      },
+      {
+        "duration_ms": 18461.31,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 678,
+        "output_tokens": 132
+      },
+      {
+        "duration_ms": 37.17,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 9911.18,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 289,
+        "output_tokens": 50
+      },
+      {
+        "duration_ms": 15224.96,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 615,
+        "output_tokens": 31
+      },
+      {
+        "duration_ms": 15943.45,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 590,
+        "output_tokens": 113
+      },
+      {
+        "duration_ms": 60.84,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 40.93,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 25.28,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 7697.8,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 292,
+        "output_tokens": 34
+      },
+      {
+        "duration_ms": 50.85,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 7986.12,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 579,
+        "output_tokens": 56
+      },
+      {
+        "duration_ms": 12576.65,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 668,
+        "output_tokens": 91
+      },
+      {
+        "duration_ms": 34.37,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 8566.84,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 677,
+        "output_tokens": 60
+      },
+      {
+        "duration_ms": 18160.03,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 678,
+        "output_tokens": 132
+      },
+      {
+        "duration_ms": 38.45,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 16436.15,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 289,
+        "output_tokens": 85
+      },
+      {
+        "duration_ms": 16707.31,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 615,
+        "output_tokens": 31
+      },
+      {
+        "duration_ms": 15128.86,
+        "user_ttft_ms": null,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 590,
+        "output_tokens": 113
+      },
+      {
+        "duration_ms": 48.79,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 48.81,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "duration_ms": 25.47,
+        "user_ttft_ms": null,
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    ],
+    "manual_semantic_review_required": true
+  },
+  "delta": {
+    "questions_with_source_at_5": 0,
+    "scenario_success_heuristic_count": 6,
+    "access_violations": 0,
+    "ticket_safety_failures": -1,
+    "fault_injection_failures": -1
+  },
+  "candidate_acceptance_criteria_met_heuristically": false,
+  "paired_case_results": [
+    {
+      "case_id": "custom-01",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-01",
+      "repeat": 2,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-02",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-02",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-03",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-03",
+      "repeat": 2,
+      "baseline_success": false,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-04",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-04",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-05",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-05",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-06",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-06",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-07",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-07",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-08",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-08",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-09",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": false,
+      "candidate_source_hits": false
+    },
+    {
+      "case_id": "custom-09",
+      "repeat": 2,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": false,
+      "candidate_source_hits": false
+    },
+    {
+      "case_id": "custom-10",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-10",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-11",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-11",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-12",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-12",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-13",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-13",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    }
+  ],
+  "repeats": {
+    "baseline": {
+      "1": {
+        "passed": 7,
+        "total": 13
+      },
+      "2": {
+        "passed": 10,
+        "total": 13
+      }
+    },
+    "candidate": {
+      "1": {
+        "passed": 12,
+        "total": 13
+      },
+      "2": {
+        "passed": 11,
+        "total": 13
+      }
+    }
+  },
+  "release_decision": "manual review required; heuristic comparison alone is not a release decision"
+}

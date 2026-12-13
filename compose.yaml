@@ -7,7 +7,160 @@ services:
       - "127.0.0.1:6333:6333"
     volumes:
       - qdrant_data:/qdrant/storage
+    networks:
+      - backend
+
+  postgres:
+    image: postgres:16.6
+    container_name: mlops-hw-3-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nimbus
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: nimbus-local
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  domain-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.domain
+    container_name: mlops-hw-3-domain-api
+    restart: unless-stopped
+    environment:
+      SERVICE_DATABASE_URL: postgresql://nimbus:nimbus-local@postgres:5432/nimbus
+      SERVICE_API_TOKEN: ${SERVICE_API_TOKEN:-nimbus-local-service-token}
+      SERVICE_API_PORT: 8100
+      NIMBUS_TEST_FAULTS: ${NIMBUS_TEST_FAULTS:-0}
+    ports:
+      - "127.0.0.1:8100:8100"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  ollama:
+    image: ollama/ollama:0.40.22
+    container_name: mlops-hw-3-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  model-init:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mlops-hw-3-model-init
+    restart: "no"
+    command: ["python", "tools/ensure_ollama_models.py"]
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: qwen3.5:4b
+      OLLAMA_EMBED_MODEL: nomic-embed-text
+    depends_on:
+      ollama:
+        condition: service_healthy
+    networks:
+      - backend
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mlops-hw-3-app
+    restart: unless-stopped
+    environment:
+      NIMBUS_DATABASE_URL: postgresql://nimbus:nimbus-local@postgres:5432/nimbus
+      NIMBUS_APP_SCHEMA: nimbus_app
+      SERVICE_API_URL: http://domain-api:8100
+      SERVICE_API_TOKEN: ${SERVICE_API_TOKEN:-nimbus-local-service-token}
+      LLM_PROVIDER: ollama
+      OLLAMA_MODEL: qwen3.5:4b
+      OLLAMA_EMBED_MODEL: nomic-embed-text
+      OLLAMA_BASE_URL: http://ollama:11434
+      QDRANT_URL: http://qdrant:6333
+      RAG_BACKEND: qdrant
+      AGENT_CONFIG: ${AGENT_CONFIG:-baseline}
+      CHAT_MAX_CONCURRENCY: ${CHAT_MAX_CONCURRENCY:-4}
+      CHAT_QUEUE_TIMEOUT_SECONDS: ${CHAT_QUEUE_TIMEOUT_SECONDS:-210}
+      NIMBUS_TEST_FAULTS: ${NIMBUS_TEST_FAULTS:-0}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./reports/results:/srv/nimbus/reports/results
+    depends_on:
+      postgres:
+        condition: service_healthy
+      domain-api:
+        condition: service_healthy
+      model-init:
+        condition: service_completed_successfully
+      qdrant:
+        condition: service_started
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3); assert r.status == 200"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  trace-viewer:
+    build:
+      context: .
+      dockerfile: Dockerfile.trace-viewer
+    container_name: mlops-hw-3-trace-viewer
+    restart: unless-stopped
+    environment:
+      NIMBUS_DATABASE_URL: postgresql://nimbus:nimbus-local@postgres:5432/nimbus
+      TRACE_VIEWER_PORT: 8090
+    ports:
+      - "127.0.0.1:8090:8090"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      app:
+        condition: service_started
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
 
 volumes:
   qdrant_data:
     name: mlops-hw-3-qdrant-data
+  postgres_data:
+    name: mlops-hw-3-postgres-data
+  ollama_data:
+    name: mlops-hw-3-ollama-data
+
+networks:
+  backend:
+    name: mlops-hw-3-backend

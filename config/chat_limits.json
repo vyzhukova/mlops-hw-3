@@ -1,0 +1,8 @@
+{
+  "timeout_seconds": 230,
+  "max_input_chars": 4000,
+  "max_context_chars": 12000,
+  "max_history_messages": 12,
+  "max_llm_calls": 2,
+  "max_tool_calls": 5
+}

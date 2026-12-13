@@ -1,0 +1,1001 @@
+{
+  "run_id": "20261213T161944Z_3b099d5d",
+  "created_at_utc": "2026-12-13T16:19:44.124741+00:00",
+  "config": "baseline",
+  "hardware": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "logical_cpus": 8
+  },
+  "concurrency": 1,
+  "request_count": 30,
+  "warmup_count": 2,
+  "warmup_results": [
+    {
+      "index": 0,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 7.937933099921793,
+      "request_id": "03afa02b-4535-4865-b6e1-3ae2e05646e8",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 2.2271540999645367,
+      "metrics": {
+        "duration_ms": 7914.8,
+        "user_ttft_ms": 2209.62,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 637,
+        "output_tokens": 38
+      },
+      "error": null
+    },
+    {
+      "index": 1,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 20.284695699927397,
+      "request_id": "733aae3f-94c5-4d82-a654-aa74ba8f7311",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 15.814162399969064,
+      "metrics": {
+        "duration_ms": 20268.36,
+        "user_ttft_ms": 15807.41,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 646,
+        "output_tokens": 30
+      },
+      "error": null
+    }
+  ],
+  "query_mix": [
+    "Какой максимальный размер файла на Team?",
+    "Сколько версий файла хранит Business?",
+    "На какой срок удалённые файлы доступны в корзине?",
+    "Что означает ответ 429 и Retry-After: 12 для Business?"
+  ],
+  "wall_seconds": 294.6099619999295,
+  "successes": 30,
+  "errors": 0,
+  "success_rate": 1.0,
+  "request_duration_seconds": {
+    "p50": 10.301361700054258,
+    "p95": 24.27410969999619,
+    "count": 30,
+    "method": "nearest-rank; n=30 so p95 has high sampling uncertainty"
+  },
+  "throughput_rps": 0.10182955048888394,
+  "ttft_seconds": {
+    "p50": 0.8036673000315204,
+    "p95": 13.44117979996372,
+    "count": 30
+  },
+  "retry_requests": 0,
+  "errors_by_code": {},
+  "raw_requests": [
+    {
+      "index": 2,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 24.27410969999619,
+      "request_id": "703fa385-020e-4608-9c19-a7b691efef40",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 13.44117979996372,
+      "metrics": {
+        "duration_ms": 24264.24,
+        "user_ttft_ms": 13437.83,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 601,
+        "output_tokens": 74
+      },
+      "error": null
+    },
+    {
+      "index": 3,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 27.82922200008761,
+      "request_id": "6ab98d50-5614-41f0-9dd4-4aeeb214a4ac",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 15.860890500014648,
+      "metrics": {
+        "duration_ms": 27808.53,
+        "user_ttft_ms": 15845.97,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 681,
+        "output_tokens": 87
+      },
+      "error": null
+    },
+    {
+      "index": 4,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 7.2109879000345245,
+      "request_id": "6c0e22fc-514d-4af7-b356-3319500ae7d3",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.8222185999620706,
+      "metrics": {
+        "duration_ms": 7199.74,
+        "user_ttft_ms": 815.68,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 637,
+        "output_tokens": 38
+      },
+      "error": null
+    },
+    {
+      "index": 5,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 5.514452599920332,
+      "request_id": "cd243834-1c67-45c1-aeb8-609388c72443",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 1.6114178999559954,
+      "metrics": {
+        "duration_ms": 5495.91,
+        "user_ttft_ms": 1605.88,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 646,
+        "output_tokens": 30
+      },
+      "error": null
+    },
+    {
+      "index": 6,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 10.81666759995278,
+      "request_id": "6cfe78fb-843e-4b4d-9df4-44743a7aae19",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 1.0545248999260366,
+      "metrics": {
+        "duration_ms": 10803.5,
+        "user_ttft_ms": 1046.23,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 601,
+        "output_tokens": 74
+      },
+      "error": null
+    },
+    {
+      "index": 7,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 12.76226480002515,
+      "request_id": "03a07104-d5ac-4924-9eda-1dec54fddeed",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 1.0993141999933869,
+      "metrics": {
+        "duration_ms": 12754.61,
+        "user_ttft_ms": 1096.5,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 681,
+        "output_tokens": 87
+      },
+      "error": null
+    },
+    {
+      "index": 8,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 5.565482400008477,
+      "request_id": "79805b98-e84d-4343-97de-f76995bb8765",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.766395700047724,
+      "metrics": {
+        "duration_ms": 5558.48,
+        "user_ttft_ms": 763.84,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 637,
+        "output_tokens": 38
+      },
+      "error": null
+    },
+    {
+      "index": 9,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 5.376680299988948,
+      "request_id": "b34a98eb-3e1e-44cf-b98f-9552ce3b99aa",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.749256799928844,
+      "metrics": {
+        "duration_ms": 5361.61,
+        "user_ttft_ms": 741.82,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 646,
+        "output_tokens": 30
+      },
+      "error": null
+    },
+    {
+      "index": 10,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 11.092865000013262,
+      "request_id": "6fa34f4c-2041-4d6a-b9f4-8d84042f834f",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 1.0522535000927746,
+      "metrics": {
+        "duration_ms": 11065.27,
+        "user_ttft_ms": 1030.34,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 601,
+        "output_tokens": 74
+      },
+      "error": null
+    },
+    {
+      "index": 11,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 13.125113900052384,
+      "request_id": "3066ef8e-aeca-4cff-999b-d25c6f2fcc82",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.8365457000909373,
+      "metrics": {
+        "duration_ms": 13113.99,
+        "user_ttft_ms": 833.05,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 681,
+        "output_tokens": 87
+      },
+      "error": null
+    },
+    {
+      "index": 12,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 5.896006499999203,
+      "request_id": "54311158-510a-42f2-ba85-69aaa4847100",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.8154271999374032,
+      "metrics": {
+        "duration_ms": 5886.45,
+        "user_ttft_ms": 812.62,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 637,
+        "output_tokens": 38
+      },
+      "error": null
+    },
+    {
+      "index": 13,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 4.617588300025091,
+      "request_id": "47c36471-b71d-4f66-bdf4-02617e6b6de6",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.8036673000315204,
+      "metrics": {
+        "duration_ms": 4607.13,
+        "user_ttft_ms": 799.63,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 646,
+        "output_tokens": 30
+      },
+      "error": null
+    },
+    {
+      "index": 14,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 11.428669999935664,
+      "request_id": "2b1e6fc2-ee05-40d8-b037-2ea602eede24",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.7940095999510959,
+      "metrics": {
+        "duration_ms": 11416.72,
+        "user_ttft_ms": 786.38,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 601,
+        "output_tokens": 74
+      },
+      "error": null
+    },
+    {
+      "index": 15,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 11.949307800037786,
+      "request_id": "060342aa-d0a4-4612-bde3-31e6384b28d0",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.632549999980256,
+      "metrics": {
+        "duration_ms": 11939.11,
+        "user_ttft_ms": 629.74,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 681,
+        "output_tokens": 87
+      },
+      "error": null
+    },
+    {
+      "index": 16,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 5.696365999989212,
+      "request_id": "039ec005-e3f0-4c8f-b29d-41d716e3079f",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.6276687999488786,
+      "metrics": {
+        "duration_ms": 5688.71,
+        "user_ttft_ms": 624.5,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 637,
+        "output_tokens": 38
+      },
+      "error": null
+    },
+    {
+      "index": 17,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 4.614709999994375,
+      "request_id": "127bcda8-1ed3-4690-8177-b2049109aa82",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.72381209989544,
+      "metrics": {
+        "duration_ms": 4593.69,
+        "user_ttft_ms": 720.01,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 646,
+        "output_tokens": 30
+      },
+      "error": null
+    },
+    {
+      "index": 18,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 10.79100590001326,
+      "request_id": "bc8a18d4-9418-4959-8ead-26554289f5a9",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 1.043624599929899,
+      "metrics": {
+        "duration_ms": 10765.05,
+        "user_ttft_ms": 1022.35,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 601,
+        "output_tokens": 74
+      },
+      "error": null
+    },
+    {
+      "index": 19,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 13.6800426999107,
+      "request_id": "e7e2f656-e54c-42ee-a432-c569f1e60ee2",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.8878231999697164,
+      "metrics": {
+        "duration_ms": 13670.76,
+        "user_ttft_ms": 883.7,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 681,
+        "output_tokens": 87
+      },
+      "error": null
+    },
+    {
+      "index": 20,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 5.328152199974284,
+      "request_id": "9115b23e-b3bf-4ce3-a8e1-1f0ece621d3b",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.553748800070025,
+      "metrics": {
+        "duration_ms": 5317.62,
+        "user_ttft_ms": 551.07,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 637,
+        "output_tokens": 38
+      },
+      "error": null
+    },
+    {
+      "index": 21,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 4.701365799992345,
+      "request_id": "e50c5ce6-f8ae-41d9-9ee4-b2179880b332",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.6791614999528974,
+      "metrics": {
+        "duration_ms": 4689.65,
+        "user_ttft_ms": 673.16,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 646,
+        "output_tokens": 30
+      },
+      "error": null
+    },
+    {
+      "index": 22,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 10.301361700054258,
+      "request_id": "d8631e08-373a-41a2-816b-65d09143e7d4",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.6175647000782192,
+      "metrics": {
+        "duration_ms": 10270.0,
+        "user_ttft_ms": 592.84,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 601,
+        "output_tokens": 74
+      },
+      "error": null
+    },
+    {
+      "index": 23,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 12.314412000006996,
+      "request_id": "73826665-5bb9-44ec-9512-fda88ca1a777",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.8185384999960661,
+      "metrics": {
+        "duration_ms": 12287.32,
+        "user_ttft_ms": 796.37,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 681,
+        "output_tokens": 87
+      },
+      "error": null
+    },
+    {
+      "index": 24,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 5.709254199988209,
+      "request_id": "a61d4f5c-f9cb-4419-9264-420327bc255d",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.6124625999946147,
+      "metrics": {
+        "duration_ms": 5677.04,
+        "user_ttft_ms": 585.79,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 637,
+        "output_tokens": 38
+      },
+      "error": null
+    },
+    {
+      "index": 25,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 4.511426400044002,
+      "request_id": "37b0034b-a01d-4f8a-8c79-8244d8db5f54",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.5859340999741107,
+      "metrics": {
+        "duration_ms": 4503.71,
+        "user_ttft_ms": 583.0,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 646,
+        "output_tokens": 30
+      },
+      "error": null
+    },
+    {
+      "index": 26,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 13.144358000019565,
+      "request_id": "3a502212-c22b-4a23-8df1-d274282d21de",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.7668363000266254,
+      "metrics": {
+        "duration_ms": 13132.53,
+        "user_ttft_ms": 760.89,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 601,
+        "output_tokens": 74
+      },
+      "error": null
+    },
+    {
+      "index": 27,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 12.244176400010474,
+      "request_id": "8c12deea-47c8-4ac7-9143-2088c6f6ac92",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.6080251999665052,
+      "metrics": {
+        "duration_ms": 12228.53,
+        "user_ttft_ms": 601.4,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 681,
+        "output_tokens": 87
+      },
+      "error": null
+    },
+    {
+      "index": 28,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 5.886419799993746,
+      "request_id": "64a84814-1f2f-46e1-aeda-93dd484fec3b",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.900641500018537,
+      "metrics": {
+        "duration_ms": 5860.79,
+        "user_ttft_ms": 887.7,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 637,
+        "output_tokens": 38
+      },
+      "error": null
+    },
+    {
+      "index": 29,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 5.452011300018057,
+      "request_id": "8a763475-50cc-4e30-9c1b-1daf07aea72a",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 1.101656600018032,
+      "metrics": {
+        "duration_ms": 5431.91,
+        "user_ttft_ms": 1098.42,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 646,
+        "output_tokens": 30
+      },
+      "error": null
+    },
+    {
+      "index": 30,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 10.32903849997092,
+      "request_id": "a5b4fcac-6e56-41c6-a923-48fb637a7229",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.7600867999717593,
+      "metrics": {
+        "duration_ms": 10306.2,
+        "user_ttft_ms": 741.74,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 601,
+        "output_tokens": 74
+      },
+      "error": null
+    },
+    {
+      "index": 31,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 12.430598999955691,
+      "request_id": "8d707cea-1c83-4be4-9b58-cbbbf19c4be4",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      },
+      "versions": {
+        "code": "965a9980bf730e24",
+        "prompt": "grounded-2",
+        "tools": "server-tools-2",
+        "corpus": "93cc92b97059436f",
+        "index": "nimbus_knowledge:nomic-embed-text:900:120:93cc92b97059436f"
+      },
+      "ttft_seconds": 0.9092062999261543,
+      "metrics": {
+        "duration_ms": 12422.26,
+        "user_ttft_ms": 905.75,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "retries": 0,
+        "input_tokens": 681,
+        "output_tokens": 87
+      },
+      "error": null
+    }
+  ]
+}

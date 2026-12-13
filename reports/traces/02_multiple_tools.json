@@ -1,0 +1,58 @@
+{
+  "provenance": "controlled test, no real model or persistent service",
+  "spans": [
+    {
+      "name": "tool",
+      "start_ms": 0.0,
+      "tool": "get_account",
+      "arguments": {},
+      "status": "completed",
+      "duration_ms": 0.0
+    },
+    {
+      "name": "tool",
+      "start_ms": 0.0,
+      "tool": "get_service_status",
+      "arguments": {
+        "service_id": "auth",
+        "region": "eu"
+      },
+      "status": "completed",
+      "duration_ms": 0.0
+    }
+  ],
+  "model_calls": [],
+  "duration_ms": 0.0,
+  "status": "completed",
+  "question": "Есть ли сбой авторизации для сотрудников?",
+  "tools": [
+    {
+      "name": "get_account",
+      "result": {
+        "tenant_id": "aurora",
+        "name": "Aurora",
+        "plan": "Team",
+        "region": "eu",
+        "storage_used_gib": 480,
+        "storage_limit_gib": 500
+      },
+      "duration_ms": 0.0
+    },
+    {
+      "name": "get_service_status",
+      "result": {
+        "service_id": "auth",
+        "region": "eu",
+        "status": "operational",
+        "incident_id": null,
+        "description": "Штатная работа."
+      },
+      "duration_ms": 0.0,
+      "arguments": {
+        "service_id": "auth",
+        "region": "eu"
+      }
+    }
+  ],
+  "verified_result": "operational"
+}

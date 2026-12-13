@@ -1,4 +1,4 @@
-"""Rebuild Qdrant memory vectors from active SQLite memory records."""
+"""Rebuild Qdrant memory vectors from active PostgreSQL memory records."""
 import os
 import sys
 from pathlib import Path
@@ -11,7 +11,7 @@ from rag import rebuild_memory_index
 
 c = app.connect()
 rows = [dict(row) for row in c.execute(
-    'SELECT id,user,version,text,deleted FROM memories WHERE deleted=0 ORDER BY id'
+    'SELECT id,"user",version,text,deleted FROM memories WHERE deleted=FALSE ORDER BY id'
 ).fetchall()]
 c.close()
 print(rebuild_memory_index(rows))

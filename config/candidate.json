@@ -1,0 +1,30 @@
+{
+  "name": "candidate",
+  "version": "candidate-1",
+  "hypothesis": "A small title-overlap reranking bonus will improve retrieval of documents whose titles directly match query wording, without changing access filtering or generation settings.",
+  "acceptance_criteria": {
+    "required_source_recall_at_5": "Gain at least one labeled message-attempt versus baseline under the same two-repeat protocol, with no access-control regressions.",
+    "access_violations": 0,
+    "duplicate_or_unconfirmed_tickets": 0,
+    "full_scenario_success": "Must not decline; all differences require manual review before release."
+  },
+  "model": {
+    "provider": "inherit",
+    "name": "qwen3.5:4b",
+    "temperature": 0,
+    "max_output_tokens": 500,
+    "timeout_seconds": 120
+  },
+  "retrieval": {
+    "backend": "inherit",
+    "fetch_k": 20,
+    "top_k": 5,
+    "reranker": "title_overlap",
+    "title_overlap_bonus": 0.15
+  },
+  "evaluation": {
+    "repeats": 2,
+    "request_timeout_seconds": 180,
+    "manual_review_required": true
+  }
+}

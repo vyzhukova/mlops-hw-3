@@ -42,12 +42,14 @@ def main():
         if ticket['user_id'] not in users or users[ticket['user_id']]['tenant_id']!=ticket['tenant_id']:
             raise ValueError('Invalid ticket owner')
     operations={'message','remember','update_memory','delete_memory','restart_application',
-                'confirm_proposal','repeat_confirmation','capture_proposal'}
+                'confirm_proposal','repeat_confirmation','capture_proposal','domain_ticket_create'}
     tool_names={'search_knowledge','get_account','get_service_status','get_ticket','create_ticket'}
     ids=set()
-    for split in ('dev','eval'):
+    for split in ('dev','eval','custom'):
         cases=read_jsonl(f'cases_{split}.jsonl')
-        if len(cases)!=24:
+        if split == 'custom' and len(cases) < 12:
+            raise ValueError('Expected at least 12 custom cases')
+        if split != 'custom' and len(cases) != 24:
             raise ValueError(f'Expected 24 cases in {split}')
         for case in cases:
             if case['case_id'] in ids or not case['case_id'].startswith(split+'-'):
@@ -71,7 +73,15 @@ def main():
                         raise ValueError(f'Expected source outside user tenant: {source}')
                     if doc['scope']=='operator' and user['role']!='operator':
                         raise ValueError(f'Expected source outside user role: {source}')
-    print(f'OK: {len(documents)} documents; {len(current)} current; {len(users)} identities; {len(ids)} scenarios.')
+                for source, version in step.get('expected_source_versions', {}).items():
+                    if source not in current or str(current[source]['version']) != str(version):
+                        raise ValueError(f'Invalid expected source version in {case["case_id"]}: {source}@{version}')
+            for user_id, markers in case.get('forbidden_markers_by_user', {}).items():
+                if user_id not in users or not markers:
+                    raise ValueError(f'Invalid user-scoped markers in {case["case_id"]}')
+            if split == 'custom' and not case.get('purpose','').strip():
+                raise ValueError(f'Missing purpose for custom case: {case["case_id"]}')
+    print(f'OK: {len(documents)} documents; {len(current)} current; {len(users)} identities; {len(ids)} scenarios (24 dev, 24 eval, {len(ids)-48} custom).')
     print('Fixture consistency only; application correctness and LLM quality are not evaluated.')
 
 if __name__=='__main__':

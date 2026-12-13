@@ -1,1 +1,1 @@
-print('Stop the foreground server with Ctrl+C. State is stored in data/nimbus.sqlite3.')
+print('Compose services stopped. Persistent PostgreSQL, Qdrant, and Ollama volumes were kept.')

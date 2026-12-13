@@ -1,0 +1,413 @@
+{
+  "run_id": "20261213T133446Z_f2a2d1c5",
+  "created_at_utc": "2026-12-13T13:34:46.408599+00:00",
+  "config": "baseline",
+  "concurrency": 4,
+  "request_count": 30,
+  "warmup_count": 2,
+  "warmup_results": [
+    {
+      "index": 0,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 17.572336989003816,
+      "request_id": "40ee846c-448c-4622-a366-9f18ec19444a",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 1,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 6.607891394000035,
+      "request_id": "b14b2321-3130-4bce-b15d-fe2ced1010ab",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    }
+  ],
+  "query_mix": [
+    "Какой максимальный размер файла на Team?",
+    "Сколько версий файла хранит Business?",
+    "На какой срок удалённые файлы доступны в корзине?",
+    "Что означает ответ 429 и Retry-After: 12 для Business?"
+  ],
+  "wall_seconds": 586.3954829139984,
+  "successes": 30,
+  "errors": 0,
+  "success_rate": 1.0,
+  "request_duration_seconds": {
+    "p50": 75.92187925799226,
+    "p95": 93.01304710100521,
+    "count": 30,
+    "method": "nearest-rank; n=30 so p95 has high sampling uncertainty"
+  },
+  "throughput_rps": 0.0511600120978419,
+  "raw_requests": [
+    {
+      "index": 2,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 23.049057470998378,
+      "request_id": "efb4d0d6-fc8c-400f-8c9c-508aced8b6eb",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 3,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 68.01264415199694,
+      "request_id": "be679c8e-42e5-4cbf-b169-9dbfea0b915b",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 4,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 44.09644033599761,
+      "request_id": "ef665583-1697-4487-8911-206702e33a3b",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 5,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 81.04638063399761,
+      "request_id": "06629c14-f9bd-4130-953f-f19b2f854b74",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 6,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 81.55580568499863,
+      "request_id": "f068099f-1ca3-419a-83fd-5b815f14e348",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 7,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 93.44103656501102,
+      "request_id": "908e5c7a-23c3-45b3-9de4-30ff5c35a9c6",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 8,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 75.92187925799226,
+      "request_id": "d783b361-9578-4782-bbb5-089192e8f38d",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 9,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 71.96584845100006,
+      "request_id": "ebccab33-6c86-4093-ae6c-c94bd48bc44b",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 10,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 91.99286453799868,
+      "request_id": "e976b0fc-819e-483d-8dd2-01133ebe3070",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 11,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 78.07691727900237,
+      "request_id": "083624e3-329c-46d9-8a3f-5a02dd874a30",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 12,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 80.56832876399858,
+      "request_id": "1b8f7e21-5004-477a-b7b2-a2aa45ead13e",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 13,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 77.78338000999065,
+      "request_id": "fd43fbab-8cad-4bd3-8f4c-38e484c8d09a",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 14,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 63.20994318500743,
+      "request_id": "63c33e5d-e9a3-4c71-b202-1a7545b58f96",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 15,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 61.86912544500956,
+      "request_id": "b9c5a3e5-41e2-4a91-b420-5a1227aa7da8",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 16,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 73.71948217099998,
+      "request_id": "2f62a5e7-20d6-4d39-bd8e-561e2cdc68b4",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 17,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 75.06961101498746,
+      "request_id": "9fc59512-aef9-4506-9617-46e56eb8cb20",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 18,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 66.2481497980043,
+      "request_id": "6823d482-4ddf-4d6d-a3f5-63f29b7e8fbe",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 19,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 85.14246794200153,
+      "request_id": "2ae28c6d-0781-47ac-8645-ac63b9c7d35f",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 20,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 74.14183520899678,
+      "request_id": "bb96536f-7bb2-41fe-9c29-d4f5a9b71688",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 21,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 80.56540319499618,
+      "request_id": "275683b6-a57d-4948-a38b-2c5f5087a692",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 22,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 93.01304710100521,
+      "request_id": "ad59f327-4b57-4c1d-b269-93c55b77cc4f",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 23,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 73.20123164099641,
+      "request_id": "cdff6636-fedf-4ad3-b1ac-3370b3b70ff7",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 24,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 76.80264260400145,
+      "request_id": "67defc12-18fd-4dd8-86b2-08f0939c1e34",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 25,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 73.33156305400189,
+      "request_id": "ae0648f2-0cfa-4c13-9c1c-2450fc0dca1e",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 26,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 89.8694803880062,
+      "request_id": "cc53238b-7798-4543-b5f5-fba54239349c",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 27,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 88.87718024999776,
+      "request_id": "9d236f5a-96a1-4af2-b0aa-dfb2e9f21794",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 28,
+      "query": "Какой максимальный размер файла на Team?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 81.80384821399639,
+      "request_id": "de3df66f-12a6-41b3-9b69-b5cfff4a1c00",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 29,
+      "query": "Сколько версий файла хранит Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 78.49479574800353,
+      "request_id": "50495286-b8bd-41fc-817c-dda760e5580f",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 30,
+      "query": "На какой срок удалённые файлы доступны в корзине?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 61.83303983400401,
+      "request_id": "c36f122c-083d-4c7d-9917-8bbc34c2dc39",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    },
+    {
+      "index": 31,
+      "query": "Что означает ответ 429 и Retry-After: 12 для Business?",
+      "http_status": 200,
+      "success": true,
+      "elapsed_seconds": 61.61710136401234,
+      "request_id": "e25b1561-89f2-4ce9-91b2-d5057e1786c3",
+      "config": {
+        "name": "baseline",
+        "version": "baseline-1"
+      }
+    }
+  ]
+}

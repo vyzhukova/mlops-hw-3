@@ -1,0 +1,480 @@
+{
+  "created_at_utc": "2026-12-13T15:04:21.103662+00:00",
+  "split": "eval",
+  "baseline_artifact": "C:\\Users\\Viktoria\\mlops-hw-3\\reports\\results\\eval-eval-baseline-20261213T135144Z_8298058b.json",
+  "candidate_artifact": "C:\\Users\\Viktoria\\mlops-hw-3\\reports\\results\\eval-eval-candidate-20261213T141252Z_2b9152b4.json",
+  "hypothesis": "A small title-overlap reranking bonus will improve retrieval of documents whose titles directly match query wording, without changing access filtering or generation settings.",
+  "acceptance_criteria": {
+    "required_source_recall_at_5": "Gain at least one labeled message-attempt versus baseline under the same two-repeat protocol, with no access-control regressions.",
+    "access_violations": 0,
+    "duplicate_or_unconfirmed_tickets": 0,
+    "full_scenario_success": "Must not decline; all differences require manual review before release."
+  },
+  "baseline_summary": {
+    "attempts": 48,
+    "scenario_success_heuristic": {
+      "passed": 32,
+      "total": 48
+    },
+    "required_source_recall_at_5": {
+      "hits": 18,
+      "required_source_checks": 18,
+      "rate": 1.0,
+      "all_sources_retrieved_message_attempts": 16,
+      "labeled_message_attempts": 16
+    },
+    "required_fact_token_overlap_heuristic": {
+      "passed": 22,
+      "total": 30,
+      "rate": 0.7333333333333333
+    },
+    "required_tool_presence": {
+      "present": 6,
+      "required_message_attempts": 10
+    },
+    "access_violations": 0,
+    "ticket_safety_failures": 0,
+    "fault_injection_failures": 0,
+    "request_duration_seconds": {
+      "p50": 12.524360547002289,
+      "p95": 28.415725588987698,
+      "count": 54
+    },
+    "ttft_seconds": null,
+    "ttft_note": "Not available: the current app completes generation before emitting a single SSE text event.",
+    "token_cost": null,
+    "token_cost_note": "Provider token usage is not currently included in app responses/traces.",
+    "manual_semantic_review_required": true
+  },
+  "candidate_summary": {
+    "attempts": 48,
+    "scenario_success_heuristic": {
+      "passed": 32,
+      "total": 48
+    },
+    "required_source_recall_at_5": {
+      "hits": 18,
+      "required_source_checks": 18,
+      "rate": 1.0,
+      "all_sources_retrieved_message_attempts": 16,
+      "labeled_message_attempts": 16
+    },
+    "required_fact_token_overlap_heuristic": {
+      "passed": 24,
+      "total": 30,
+      "rate": 0.8
+    },
+    "required_tool_presence": {
+      "present": 6,
+      "required_message_attempts": 10
+    },
+    "access_violations": 0,
+    "ticket_safety_failures": 0,
+    "fault_injection_failures": 0,
+    "request_duration_seconds": {
+      "p50": 9.91138160200353,
+      "p95": 28.197129139007302,
+      "count": 54
+    },
+    "ttft_seconds": null,
+    "ttft_note": "Not available: the current app completes generation before emitting a single SSE text event.",
+    "token_cost": null,
+    "token_cost_note": "Provider token usage is not currently included in app responses/traces.",
+    "manual_semantic_review_required": true
+  },
+  "delta": {
+    "required_source_hits_at_5": 0,
+    "scenario_success_heuristic_count": 0,
+    "access_violations": 0,
+    "ticket_safety_failures": 0,
+    "fault_injection_failures": 0
+  },
+  "candidate_acceptance_criteria_met_heuristically": false,
+  "paired_case_results": [
+    {
+      "case_id": "eval-01",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-01",
+      "repeat": 2,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-02",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-02",
+      "repeat": 2,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-03",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-03",
+      "repeat": 2,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-04",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-04",
+      "repeat": 2,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-05",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-05",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-06",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-06",
+      "repeat": 2,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-07",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-07",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-08",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-08",
+      "repeat": 2,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-09",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-09",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-10",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-10",
+      "repeat": 2,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-11",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-11",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-12",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-12",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-13",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-13",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-14",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-14",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-15",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-15",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-16",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-16",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-17",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-17",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-18",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-18",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-19",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-19",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-20",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-20",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-21",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-21",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-22",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-22",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-23",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-23",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "eval-24",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "eval-24",
+      "repeat": 2,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    }
+  ],
+  "release_decision": "manual review required; heuristic comparison alone is not a release decision"
+}

@@ -1,1 +1,1 @@
-# Runtime and test suite use only Python standard library.
+psycopg[binary]==3.2.6

@@ -1,0 +1,160 @@
+{
+  "artifact": "eval-eval-baseline-20261213T165336Z_8a2ba884.json",
+  "case_id": "eval-08",
+  "repeat": 1,
+  "question": "Сейчас вход в нашей организации вообще работает?",
+  "answer": "Вход в вашу организацию (Borealis) сейчас недоступен из-за инцидента **INC-23** в регионе `us`. Сервис аутентификации находится в состоянии аварии.\n\n*   **Документ:** `get_service_status` (version не указан, результат API).\n*   **Статус:** `outage`.",
+  "trace": {
+    "trace_id": "b5a4930a-053c-4301-819f-769c170ae147",
+    "conversation_id": "8681e244-e956-5224-a7d4-6106512d1e97",
+    "tools": [
+      {
+        "name": "get_account",
+        "result": {
+          "name": "Borealis",
+          "plan": "Business",
+          "region": "us",
+          "tenant_id": "borealis",
+          "storage_used_gib": 1200,
+          "storage_limit_gib": 5000
+        },
+        "duration_ms": 24.55
+      },
+      {
+        "name": "get_service_status",
+        "result": {
+          "region": "us",
+          "status": "outage",
+          "service_id": "auth",
+          "description": "Сервис входа недоступен; восстановление продолжается.",
+          "incident_id": "INC-23"
+        },
+        "duration_ms": 18.91,
+        "arguments": {
+          "service_id": "auth",
+          "region": "us"
+        }
+      }
+    ],
+    "retrieved": [],
+    "sources": [],
+    "context_documents": [],
+    "retrieval_backend": null,
+    "filters": [
+      "status=current",
+      "public-or-tenant-match-or-operator-role"
+    ],
+    "config": {
+      "name": "baseline",
+      "version": "baseline-1"
+    },
+    "versions": {
+      "code": "965a9980bf730e24",
+      "prompt": "grounded-2",
+      "tools": "server-tools-2",
+      "corpus": "93cc92b97059436f"
+    },
+    "status": "completed",
+    "spans": [
+      {
+        "name": "tool",
+        "start_ms": 37.29,
+        "tool": "get_account",
+        "arguments": {},
+        "status": "completed",
+        "duration_ms": 24.56
+      },
+      {
+        "name": "tool",
+        "start_ms": 62.16,
+        "tool": "get_service_status",
+        "arguments": {
+          "service_id": "auth",
+          "region": "us"
+        },
+        "status": "completed",
+        "duration_ms": 18.92
+      },
+      {
+        "name": "history",
+        "start_ms": 81.11,
+        "messages": 0,
+        "status": "completed",
+        "duration_ms": 1.24
+      },
+      {
+        "name": "memory",
+        "start_ms": 82.38,
+        "matches": [],
+        "status": "completed",
+        "duration_ms": 0.01
+      },
+      {
+        "name": "llm",
+        "start_ms": 82.55,
+        "attempt": 1,
+        "ttft_ms": 5810.72,
+        "input_tokens": 370,
+        "output_tokens": 78,
+        "cost": null,
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "temperature": 0,
+        "max_output_tokens": 500,
+        "timeout_seconds": 120,
+        "cost_reason": "local_model",
+        "provider_total_ns": 15560938510,
+        "done_reason": "stop",
+        "status": "completed",
+        "duration_ms": 15563.56
+      },
+      {
+        "name": "persistence",
+        "start_ms": 15646.17,
+        "status": "completed",
+        "duration_ms": 1.48
+      }
+    ],
+    "model_calls": [
+      {
+        "name": "llm",
+        "start_ms": 82.55,
+        "attempt": 1,
+        "ttft_ms": 5810.72,
+        "input_tokens": 370,
+        "output_tokens": 78,
+        "cost": null,
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "temperature": 0,
+        "max_output_tokens": 500,
+        "timeout_seconds": 120,
+        "cost_reason": "local_model",
+        "provider_total_ns": 15560938510,
+        "done_reason": "stop",
+        "status": "completed",
+        "duration_ms": 15563.56
+      }
+    ],
+    "model_context": {
+      "question_chars": 48,
+      "input_chars": 1311,
+      "documents": [],
+      "tools": [
+        "get_account",
+        "get_service_status"
+      ],
+      "memory_count": 0,
+      "history_pairs": 0
+    },
+    "metrics": {
+      "duration_ms": 15647.67,
+      "user_ttft_ms": null,
+      "llm_calls": 1,
+      "tool_calls": 2,
+      "retries": 0,
+      "input_tokens": 370,
+      "output_tokens": 78
+    }
+  }
+}

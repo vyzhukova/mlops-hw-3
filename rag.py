@@ -1,8 +1,10 @@
 """Local semantic retrieval with Ollama embeddings and a persistent Qdrant collection."""
 from __future__ import annotations
-import json, os, re, uuid
+import hashlib, json, os, re, uuid
+from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
+from chat_runtime import current_chat, upstream
 
 OLLAMA=os.getenv('OLLAMA_BASE_URL','http://127.0.0.1:11434').rstrip('/')
 QDRANT=os.getenv('QDRANT_URL','http://127.0.0.1:6333').rstrip('/')
@@ -14,7 +16,13 @@ OVERLAP_CHARS=120
 
 def _request(method,url,body=None,timeout=60):
     data=None if body is None else json.dumps(body,ensure_ascii=False).encode('utf-8')
-    req=Request(url,data=data,headers={'Content-Type':'application/json'} if data else {},method=method)
+    headers = {'Content-Type': 'application/json'} if data else {}
+    if current_chat.get():
+        with upstream(method, url, data, headers, min(timeout, 45)) as response:
+            if response.status >= 400:
+                raise HTTPError(url, response.status, response.reason, response.headers, None)
+            return json.loads(response.read()) if response.status != 204 else {}
+    req=Request(url,data=data,headers=headers,method=method)
     with urlopen(req,timeout=timeout) as response:
         return json.loads(response.read().decode('utf-8')) if response.status!=204 else {}
 
@@ -54,17 +62,22 @@ def ensure_collection(size,collection=COLLECTION):
         try: _request('PUT',f'{QDRANT}/collections/{collection}/index?wait=true',{'field_name':field,'field_schema':'keyword'})
         except HTTPError: pass
 
+def index_version(path=None):
+    source = Path(path or Path(__file__).parent / 'data/knowledge.jsonl')
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()[:16]
+    return f'{COLLECTION}:{EMBED_MODEL}:{CHUNK_CHARS}:{OVERLAP_CHARS}:{digest}'
+
 def index_documents(path=None):
-    from pathlib import Path
     source=Path(path or Path(__file__).parent/'data'/'knowledge.jsonl')
     docs=[json.loads(line) for line in source.read_text(encoding='utf-8').splitlines() if line.strip()]
+    version = index_version(source)
     points=[]
     for doc in docs:
         title=doc.get('title','')
         for idx,chunk in enumerate(split_chunks(doc['text'])):
             embed_input=(title+'\n'+chunk).strip()
             points.append({'id':str(uuid.uuid5(uuid.NAMESPACE_URL,f"{doc['document_id']}:{doc['version']}:{idx}")),
-                'text':chunk,'embedding_text':embed_input,'payload':{'document_id':doc['document_id'],'version':str(doc['version']),'chunk_id':idx,'scope':doc['scope'],'tenant_id':doc.get('tenant_id') or '', 'status':doc['status'],'title':title,'text':chunk,'corpus':'knowledge'}})
+                'text':chunk,'embedding_text':embed_input,'payload':{'document_id':doc['document_id'],'version':str(doc['version']),'chunk_id':idx,'scope':doc['scope'],'tenant_id':doc.get('tenant_id') or '', 'status':doc['status'],'title':title,'text':chunk,'corpus':'knowledge','index_version':version}})
     if not points: return {'indexed':0,'chunks':0}
     vectors=[]
     for i in range(0,len(points),32): vectors.extend(embed([p['embedding_text'] for p in points[i:i+32]]))
@@ -75,7 +88,7 @@ def index_documents(path=None):
     for i in range(0,len(points),64):
         batch=[{'id':points[j]['id'],'vector':vectors[j],'payload':points[j]['payload']} for j in range(i,min(i+64,len(points)))]
         _request('PUT',f'{QDRANT}/collections/{COLLECTION}/points?wait=true',{'points':batch})
-    return {'indexed':len(docs),'chunks':len(points),'embedding_model':EMBED_MODEL,'collection':COLLECTION,'dimensions':len(vectors[0])}
+    return {'indexed':len(docs),'chunks':len(points),'embedding_model':EMBED_MODEL,'collection':COLLECTION,'dimensions':len(vectors[0]),'index_version':version}
 
 def _scope_filter(ident):
     options=[{'key':'scope','match':{'value':'public'}}]
@@ -96,7 +109,7 @@ def semantic_search(query,ident,limit=5):
         if scope=='tenant' and tenant!=ident['tenant']: continue
         if scope=='operator' and (tenant!=ident['tenant'] or ident['role']!='operator'): continue
         if scope not in ('public','tenant','operator') or payload.get('status')!='current': continue
-        found.append({'document_id':payload['document_id'],'version':payload['version'],'chunk_id':payload['chunk_id'],'score':round(float(point.get('score',0)),4),'text':payload['text'],'scope':scope})
+        found.append({'document_id':payload['document_id'],'version':payload['version'],'chunk_id':payload['chunk_id'],'title':payload.get('title',''),'tenant_id':tenant,'score':round(float(point.get('score',0)),4),'text':payload['text'],'scope':scope,'index_version':payload.get('index_version')})
     return found
 
 def upsert_memory(memory_id,user_id,version,text):

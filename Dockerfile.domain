@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /srv/nimbus
+COPY requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+COPY domain_service.py ./domain_service.py
+COPY data/service_state.json ./data/service_state.json
+
+EXPOSE 8100
+CMD ["python", "domain_service.py"]

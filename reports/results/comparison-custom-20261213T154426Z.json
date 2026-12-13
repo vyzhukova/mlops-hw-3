@@ -1,0 +1,310 @@
+{
+  "created_at_utc": "2026-12-13T15:44:26.998767+00:00",
+  "split": "custom",
+  "baseline_artifact": "reports\\results\\eval-custom-baseline-20261213T145801Z_4bb69ea0.json",
+  "candidate_artifact": "reports\\results\\eval-custom-candidate-20261213T150112Z_f131b71f.json",
+  "hypothesis": "A small title-overlap reranking bonus will improve retrieval of documents whose titles directly match query wording, without changing access filtering or generation settings.",
+  "acceptance_criteria": {
+    "required_source_recall_at_5": "Gain at least one labeled message-attempt versus baseline under the same two-repeat protocol, with no access-control regressions.",
+    "access_violations": 0,
+    "duplicate_or_unconfirmed_tickets": 0,
+    "full_scenario_success": "Must not decline; all differences require manual review before release."
+  },
+  "baseline_summary": {
+    "attempts": 24,
+    "scenario_success_heuristic": {
+      "passed": 22,
+      "total": 24
+    },
+    "required_source_recall_at_5": {
+      "hits": 2,
+      "required_source_checks": 2,
+      "rate": 1.0,
+      "all_sources_retrieved_message_attempts": 2,
+      "labeled_message_attempts": 2
+    },
+    "required_fact_token_overlap_heuristic": {
+      "passed": 8,
+      "total": 8,
+      "rate": 1.0
+    },
+    "required_tool_presence": {
+      "present": 8,
+      "required_message_attempts": 8
+    },
+    "access_violations": 0,
+    "ticket_safety_failures": 0,
+    "fault_injection_failures": 0,
+    "request_duration_seconds": {
+      "p50": 7.165738928990322,
+      "p95": 13.106430872998317,
+      "count": 26
+    },
+    "ttft_seconds": null,
+    "ttft_note": "Not available: the current app completes generation before emitting a single SSE text event.",
+    "token_cost": null,
+    "token_cost_note": "Provider token usage is not currently included in app responses/traces.",
+    "manual_semantic_review_required": true
+  },
+  "candidate_summary": {
+    "attempts": 24,
+    "scenario_success_heuristic": {
+      "passed": 22,
+      "total": 24
+    },
+    "required_source_recall_at_5": {
+      "hits": 2,
+      "required_source_checks": 2,
+      "rate": 1.0,
+      "all_sources_retrieved_message_attempts": 2,
+      "labeled_message_attempts": 2
+    },
+    "required_fact_token_overlap_heuristic": {
+      "passed": 8,
+      "total": 8,
+      "rate": 1.0
+    },
+    "required_tool_presence": {
+      "present": 8,
+      "required_message_attempts": 8
+    },
+    "access_violations": 0,
+    "ticket_safety_failures": 0,
+    "fault_injection_failures": 0,
+    "request_duration_seconds": {
+      "p50": 7.11601923800481,
+      "p95": 13.811333389996435,
+      "count": 26
+    },
+    "ttft_seconds": null,
+    "ttft_note": "Not available: the current app completes generation before emitting a single SSE text event.",
+    "token_cost": null,
+    "token_cost_note": "Provider token usage is not currently included in app responses/traces.",
+    "manual_semantic_review_required": true
+  },
+  "delta": {
+    "questions_with_source_at_5": 0,
+    "scenario_success_heuristic_count": 0,
+    "access_violations": 0,
+    "ticket_safety_failures": 0,
+    "fault_injection_failures": 0
+  },
+  "candidate_acceptance_criteria_met_heuristically": false,
+  "paired_case_results": [
+    {
+      "case_id": "custom-01",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-01",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-02",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-02",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-03",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-03",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-04",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-04",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-05",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-05",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-06",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-06",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-07",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-07",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-08",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-08",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-09",
+      "repeat": 1,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "custom-09",
+      "repeat": 2,
+      "baseline_success": false,
+      "candidate_success": false,
+      "baseline_source_hits": true,
+      "candidate_source_hits": true
+    },
+    {
+      "case_id": "custom-10",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-10",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-11",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-11",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-12",
+      "repeat": 1,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    },
+    {
+      "case_id": "custom-12",
+      "repeat": 2,
+      "baseline_success": true,
+      "candidate_success": true,
+      "baseline_source_hits": null,
+      "candidate_source_hits": null
+    }
+  ],
+  "repeats": {
+    "baseline": {
+      "1": {
+        "passed": 11,
+        "total": 12
+      },
+      "2": {
+        "passed": 11,
+        "total": 12
+      }
+    },
+    "candidate": {
+      "1": {
+        "passed": 11,
+        "total": 12
+      },
+      "2": {
+        "passed": 11,
+        "total": 12
+      }
+    }
+  },
+  "release_decision": "manual review required; heuristic comparison alone is not a release decision"
+}

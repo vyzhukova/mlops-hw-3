@@ -1,0 +1,8 @@
+.git
+__pycache__
+*.py[cod]
+*.sqlite3
+data/runtime
+reports/results
+work
+.venv
